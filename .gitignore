@@ -1,0 +1,7 @@
+# written by the labs when they run
+endpoints.json
+endpoints.json.tmp
+envoy.generated.yaml
+data/
+__pycache__/
+.DS_Store

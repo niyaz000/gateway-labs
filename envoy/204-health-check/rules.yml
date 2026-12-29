@@ -1,0 +1,10 @@
+groups:
+  - name: envoy
+    rules:
+      - alert: EnvoyHealthCheckWrongStatus
+        expr: |
+          sum by (envoy_cluster_name) (
+            rate(envoy_cluster_health_check_failure[1m])
+            - rate(envoy_cluster_health_check_network_failure[1m])
+          ) > 0
+        for: 1m
