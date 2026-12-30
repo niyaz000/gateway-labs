@@ -6,5 +6,6 @@ Small labs you can run on your own machine, one for each gateway problem I write
 | Lab | What it shows |
 |---|---|
 | [envoy/204-health-check](envoy/204-health-check) | A health check that returns 204 passes the deploy and takes the service down |
+| [envoy/panic-mode](envoy/panic-mode) | Envoy sends users to unhealthy backends once fewer than half are healthy: when that helps and when it hurts |
 
 Each folder has its own README with what you need and how to run it.

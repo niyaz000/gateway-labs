@@ -1,0 +1,16 @@
+groups:
+  - name: envoy
+    rules:
+      - alert: EnvoyPanicMode
+        expr: |
+          sum by (envoy_cluster_name) (
+            rate(envoy_cluster_lb_healthy_panic[1m])
+          ) > 0
+        for: 1m
+      - alert: EnvoyUnhealthyBackends
+        expr: |
+          max by (envoy_cluster_name) (
+            envoy_cluster_membership_total
+            - envoy_cluster_membership_healthy
+          ) > 0
+        for: 5m
