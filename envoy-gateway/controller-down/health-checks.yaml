@@ -1,0 +1,14 @@
+# Active health checks, off by default in Envoy Gateway.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: { name: checkout-health, namespace: shop }
+spec:
+  targetRefs: [{ group: gateway.networking.k8s.io, kind: HTTPRoute, name: checkout }]
+  healthCheck:
+    active:
+      type: HTTP
+      interval: 3s
+      timeout: 1s
+      unhealthyThreshold: 3
+      healthyThreshold: 1
+      http: { path: /healthz }
